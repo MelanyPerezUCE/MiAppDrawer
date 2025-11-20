@@ -1,50 +1,144 @@
-# Welcome to your Expo app 👋
+# MiAppDrawer - Aplicación React Native con Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Una aplicación móvil desarrollada con **Expo** y **React Native** que implementa navegación por **Drawer** (cajón lateral).
 
-## Get started
+## 📋 Requisitos Previos
 
-1. Install dependencies
+Antes de comenzar, asegúrate de tener instalado:
 
-   ```bash
-   npm install
-   ```
+- **Node.js** (versión 16 o superior): [Descargar](https://nodejs.org/)
+- **npm** 
+- **Android Studio** (opcional, para emulador Android): [Descargar](https://developer.android.com/studio)
+- **Xcode** (opcional, solo macOS, para emulador iOS): [Descargar](https://developer.apple.com/xcode/)
 
-2. Start the app
 
-   ```bash
-   npx expo start
-   ```
+## 🎯 Comandos Disponibles
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Iniciar la aplicación en desarrollo
 
 ```bash
-npm run reset-project
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Este comando inicia el servidor de desarrollo de Expo. Verás un código QR que puedes escanear con:
+- **Expo Go** (aplicación móvil disponible en App Store y Google Play)
+- Emulador de Android
+- Simulador de iOS (macOS)
 
-## Learn more
+### Iniciar en Android
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npm run android
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Requiere tener Android Studio configurado.
 
-## Join the community
+### Iniciar en iOS
 
-Join our community of developers creating universal apps.
+```bash
+npm run ios
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Solo disponible en macOS con Xcode instalado.
+
+### Iniciar en Web
+
+```bash
+npm run web
+```
+
+Abre la aplicación en el navegador.
+
+
+## 📂 Estructura del Proyecto
+
+```
+MiAppDrawer/
+├── app/                          # Pantallas principales (file-based routing)
+│   ├── _layout.tsx              # Layout raíz con Drawer
+│   ├── modal.tsx                # Pantalla modal
+│   ├── (tabs)/                  # Grupo de pestañas
+│   │   ├── index.tsx            # Pantalla Home
+│   │   ├── explore.tsx          # Pantalla Explore
+│   │   └── _layout.tsx          # Configuración de Tabs
+│   └── drawer/                  # Pantallas del cajón
+│       ├── home.tsx             # Home Drawer
+│       └── profile.tsx          # Profile Drawer
+├── components/                   # Componentes reutilizables
+│   ├── themed-text.tsx          # Texto temático
+│   ├── themed-view.tsx          # Vista temática
+│   ├── parallax-scroll-view.tsx # Scroll con paralaje
+│   ├── haptic-tab.tsx           # Pestaña con retroalimentación háptica
+│   ├── external-link.tsx        # Enlace externo
+│   ├── hello-wave.tsx           # Animación de onda
+│   └── ui/                      # Componentes UI
+│       ├── icon-symbol.tsx      # Iconos (Android/Web)
+│       ├── icon-symbol.ios.tsx  # Iconos (iOS)
+│       └── collapsible.tsx      # Componente colapsible
+├── hooks/                        # Hooks personalizados
+│   ├── use-color-scheme.ts      # Esquema de colores
+│   ├── use-color-scheme.web.ts  # Esquema de colores (Web)
+│   └── use-theme-color.ts       # Color de tema
+├── constants/                    # Constantes
+│   └── theme.ts                 # Temas y tipografías
+├── assets/                       # Imágenes y recursos
+├── app.json                      # Configuración de Expo
+├── package.json                  # Dependencias del proyecto
+├── tsconfig.json                 # Configuración de TypeScript
+└── README.md                     # Este archivo
+```
+
+## 🎨 Características Principales
+
+- ✅ **Navegación por Drawer** - Menú lateral deslizable
+- ✅ **Navegación por Tabs** - Pestañas inferiores
+- ✅ **Modo Claro/Oscuro** - Soporte completo para temas
+- ✅ **Animaciones** - Efectos visuales con React Native Reanimated
+- ✅ **TypeScript** - Código tipado y seguro
+- ✅ **Responsive** - Compatible con móviles, tablets y web
+- ✅ **Iconos nativos** - SF Symbols (iOS) y Material Icons (Android/Web)
+
+## 🛠️ Tecnologías Utilizadas
+
+- **React Native** 0.81.5
+- **Expo** 54.0.25
+- **React** 19.1.0
+- **TypeScript** 5.9.2
+- **React Navigation** 7.x
+- **React Native Reanimated** 4.1.1
+- **Expo Router** 6.0.15
+
+## 📱 Testing en Diferentes Plataformas
+
+### Con Expo Go (Más rápido)
+
+1. Descarga **Expo Go** en tu dispositivo móvil
+2. Ejecuta `npx expo start`
+3. Escanea el código QR con la cámara o Expo Go
+
+### Con Emulador Android
+
+1. Instala **Android Studio**
+2. Configura un emulador virtual
+3. Ejecuta `npm run android`
+
+### Con Simulador iOS (macOS)
+
+1. Instala **Xcode**
+2. Ejecuta `npm run ios`
+
+
+## 🐛 Solución de Problemas
+
+### Puerto ya en uso
+
+```bash
+expo start --tunnel
+```
+
+### Limpiar caché de Expo
+
+```bash
+expo start --clear
+```
+
